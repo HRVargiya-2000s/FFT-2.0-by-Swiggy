@@ -1,6 +1,7 @@
 node_modules/
 dist/
 public/
+server/generated-index.ts
 .npm-cache/
 .vercel/
 .env

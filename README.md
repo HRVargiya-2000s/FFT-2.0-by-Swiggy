@@ -114,7 +114,7 @@ The CLI output contains every tool name and its input schema. Never paste a real
 
 ## Deploy frontend and backend together on Vercel
 
-This repository is configured as one Vercel project. The Vite build writes the frontend to `public/` and the build step prepares the Express entrypoint in that same output directory. The generated entrypoint serves the built SPA HTML at `/` and passes `/api/*` to the backend. See [Vercel's Express deployment guide](https://vercel.com/docs/frameworks/backend/express) and [Vite guide](https://vercel.com/docs/frameworks/frontend/vite).
+This repository is configured as one Vercel project using Vercel's standard Express layout. The root `index.ts` is the Express entrypoint; Vite builds static assets into `public/`, and Vercel serves them from its CDN. The build generates an HTML module so Express can return the built app at `/`; `/api/*` continues to use the backend. Leave Vercel's Output Directory at its default instead of setting it to `public`. See [Vercel's Express deployment guide](https://vercel.com/docs/frameworks/backend/express) and [Vite guide](https://vercel.com/docs/frameworks/frontend/vite).
 
 ### 1. Push the project to GitHub
 
@@ -181,7 +181,7 @@ assets/brand/     # Challenge and Swiggy assets supplied for this project
 server/index.ts   # Express API, OAuth, MCP client, and in-memory squad state
 src/main.tsx      # React screens and polling client
 src/style.css     # Mobile-first Swiggy-inspired UI and motion
-index.ts          # Vercel Express entrypoint
+index.ts          # Root Vercel Express entrypoint
 vercel.json       # One-project Vercel deployment settings
 ```
 
