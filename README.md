@@ -114,7 +114,7 @@ The CLI output contains every tool name and its input schema. Never paste a real
 
 ## Deploy frontend and backend together on Vercel
 
-This repository uses Vercel's Express framework with the project root as the application root. The root `index.ts` exports the Express app and serves Vite's built `public/index.html` and assets; `/api/*` reaches the same Express app. In Vercel Project Settings, leave **Output Directory** at its default (unset); do not set it to `public`. See [Vercel's Express deployment guide](https://vercel.com/docs/frameworks/backend/express).
+Vercel builds the React frontend with Vite and publishes the static site from `dist/`. The Express app is exposed separately as the serverless API function in `api/index.ts`, and the `/api/*` rewrite sends API requests to it. The frontend stays at `/`; the backend handles API routes such as `/api/addresses` and `/api/auth/callback`. In **Build & Output Settings**, use the Vite framework preset, keep the Root Directory at `./`, and set **Output Directory** to `dist`.
 
 ### 1. Push the project to GitHub
 
@@ -135,7 +135,7 @@ If `origin` is already configured, keep it and verify it points to the URL above
 
 ### 2. Import the repository into Vercel
 
-In Vercel, choose **Add New → Project**, import `HRVargiya-2000s/FFT-2.0-by-Swiggy`, and deploy. The checked-in `vercel.json` selects Express and runs `npm run build`. In **Build & Output Settings**, keep the Root Directory at `./` and leave Output Directory unset/default.
+In Vercel, choose **Add New → Project**, import `HRVargiya-2000s/FFT-2.0-by-Swiggy`, and deploy. The checked-in `vercel.json` selects Vite, runs `npm run build`, publishes `dist/`, and routes `/api/*` to the Express function in `api/index.ts`.
 
 ### 3. Set environment variables in Vercel
 
@@ -181,7 +181,7 @@ assets/brand/     # Challenge and Swiggy assets supplied for this project
 server/index.ts   # Express API, OAuth, MCP client, and in-memory squad state
 src/main.tsx      # React screens and polling client
 src/style.css     # Mobile-first Swiggy-inspired UI and motion
-index.ts          # Root Vercel Express entrypoint
+api/index.ts      # Vercel serverless function entrypoint for the Express API
 vercel.json       # One-project Vercel deployment settings
 ```
 
