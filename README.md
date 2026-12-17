@@ -49,7 +49,7 @@ College friends usually know what they want individually, but ordering together 
 flowchart LR
   A[Friends in browser tabs] -->|React + Vite| B[Express backend]
   A <-->|Poll every 2 seconds| B
-  B -->|Squad, members, budgets, simulated payments| C[(In-memory prototype state)]
+  B -->|Squad, members, budgets, simulated payments| C[(In-memory locally; Upstash Redis on Vercel)]
   B -->|Official MCP SDK · OAuth 2.1 + PKCE| D[Swiggy Food MCP]
   D --> E[Addresses · restaurants · menus · cart · tracking]
   B -->|Sanitized request and response log| A
@@ -147,11 +147,15 @@ Add these in **Project → Settings → Environment Variables**, then redeploy:
 | --- | --- | --- |
 | `MOCK_MODE` | `true` | Start with sample food data. Set to `false` only after the OAuth callback is registered and live MCP access is ready. |
 | `DRY_RUN` | `true` | Keep on for a safe demo. |
-| `APP_URL` | `https://YOUR-PROJECT.vercel.app` | The deployed app's public URL, without a trailing slash. |
-| `OAUTH_REDIRECT_URI` | `https://YOUR-PROJECT.vercel.app/api/auth/callback` | Register this exact URL with Swiggy before using live OAuth. |
+| `APP_URL` | *(optional)* | Vercel invite links and OAuth callbacks use the incoming deployed HTTPS host automatically. Set this only for a non-Vercel local/custom setup. |
+| `OAUTH_REDIRECT_URI` | *(leave unset on Vercel)* | Production OAuth registers the current deployment host at `/api/auth/callback`. For local development it defaults to `http://localhost:3001/api/auth/callback`. Remove any Vercel value that points to `localhost`. |
+| `UPSTASH_REDIS_REST_URL` | Required for Vercel squads | Create/attach an Upstash Redis database and copy its REST URL. The app uses it to preserve squads across serverless requests and devices. |
+| `UPSTASH_REDIS_REST_TOKEN` | Required for Vercel squads | Copy the REST token from the same Upstash database. Keep it as a Vercel secret. The `KV_REST_API_URL` / `KV_REST_API_TOKEN` names are also supported. |
 | `ANTHROPIC_API_KEY` | *(optional)* | Enables Claude menu suggestions. Leave unset to use the built-in budget-based fallback. |
 
 Keep secret values in Vercel's server environment settings. Do not prefix secrets with `VITE_`; Vite exposes `VITE_` variables to browser code.
+
+Squad data must be shared between Vercel function instances for invite links to work across devices. Attach an Upstash Redis database to the Vercel project, add the two variables above, and redeploy. Without shared storage, deployed squad creation returns an actionable setup error instead of creating an invite that friends cannot open. Local development continues to use in-memory state.
 
 ### 4. Verify the deployment
 
@@ -162,7 +166,7 @@ Keep secret values in Vercel's server environment settings. Do not prefix secret
 
 ### Prototype state limitation
 
-Squads, activity logs, OAuth tokens, and pending OAuth state are currently held in process memory, as requested for the prototype. A Vercel function can restart or scale to multiple instances, so in-memory state can reset or differ between requests. The local demo supports multiple tabs reliably while its backend process stays running; a dependable public multi-user deployment needs shared storage (for squad state and OAuth sessions) before inviting a real group.
+On Vercel, squads and their cart state are stored in Upstash Redis when the shared-storage variables above are configured; without them, deployed squad creation is blocked with a setup message. Local development keeps using in-memory state. Activity logs, OAuth tokens, and pending OAuth state remain in process memory in this prototype.
 
 ## Configuration
 
@@ -170,7 +174,7 @@ Squads, activity logs, OAuth tokens, and pending OAuth state are currently held 
 | --- | --- | --- |
 | `PORT` | `3001` | Local Express port |
 | `APP_URL` | `http://localhost:5173` | Frontend and invite-link origin |
-| `OAUTH_REDIRECT_URI` | `http://localhost:3001/api/auth/callback` | Exact OAuth callback; set the production URL in Vercel |
+| `OAUTH_REDIRECT_URI` | `http://localhost:3001/api/auth/callback` | Local override. Leave it unset in Vercel; production derives the HTTPS callback from the request host. |
 | `MOCK_MODE` | `true` | Use fixture data instead of live Food MCP |
 | `DRY_RUN` | `true` | Prevent the real order-placement tool |
 | `ANTHROPIC_API_KEY` | empty | Optional AI item suggestions |
