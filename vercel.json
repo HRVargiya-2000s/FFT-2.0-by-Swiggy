@@ -3,7 +3,5 @@
   "framework": "express",
   "installCommand": "npm install",
   "buildCommand": "npm run build",
-  "functions": {
-    "index.ts": { "maxDuration": 30 }
-  }
+  "outputDirectory": "public"
 }

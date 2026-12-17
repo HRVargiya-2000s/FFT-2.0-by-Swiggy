@@ -114,7 +114,7 @@ The CLI output contains every tool name and its input schema. Never paste a real
 
 ## Deploy frontend and backend together on Vercel
 
-This repository is configured as one Vercel project using Vercel's standard Express layout. The root `index.ts` is the Express entrypoint; Vite builds static assets into `public/`, and Vercel serves them from its CDN. The build generates an HTML module so Express can return the built app at `/`; `/api/*` continues to use the backend. Leave Vercel's Output Directory at its default instead of setting it to `public`. See [Vercel's Express deployment guide](https://vercel.com/docs/frameworks/backend/express) and [Vite guide](https://vercel.com/docs/frameworks/frontend/vite).
+This repository is configured for a Vercel project whose output directory is `public/`. Vite builds the app there; the post-build step adds `public/index.ts` as the Express entrypoint Vercel requires and embeds the frontend bundle in the `/` response. `/api/*` continues to reach the same Express app. This matches the output directory configured in your Vercel project. See [Vercel's Express deployment guide](https://vercel.com/docs/frameworks/backend/express).
 
 ### 1. Push the project to GitHub
 
@@ -182,6 +182,7 @@ server/index.ts   # Express API, OAuth, MCP client, and in-memory squad state
 src/main.tsx      # React screens and polling client
 src/style.css     # Mobile-first Swiggy-inspired UI and motion
 index.ts          # Root Vercel Express entrypoint
+scripts/prepare-vercel.mjs # Emits the output-directory Express handler and inline bundle
 vercel.json       # One-project Vercel deployment settings
 ```
 
