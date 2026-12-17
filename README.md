@@ -114,7 +114,7 @@ The CLI output contains every tool name and its input schema. Never paste a real
 
 ## Deploy frontend and backend together on Vercel
 
-This repository is configured as one Vercel project. The Vite build writes the frontend to `public/` and the build step prepares the Express entrypoint in that same output directory; Vercel serves the frontend files and runs the backend through Express. A root rewrite serves the built SPA at `/` while `/api/*` remains with Express. See [Vercel's Express deployment guide](https://vercel.com/docs/frameworks/backend/express) and [Vite guide](https://vercel.com/docs/frameworks/frontend/vite).
+This repository is configured as one Vercel project. The Vite build writes the frontend to `public/` and the build step prepares the Express entrypoint in that same output directory. The generated entrypoint serves the built SPA HTML at `/` and passes `/api/*` to the backend. See [Vercel's Express deployment guide](https://vercel.com/docs/frameworks/backend/express) and [Vite guide](https://vercel.com/docs/frameworks/frontend/vite).
 
 ### 1. Push the project to GitHub
 
