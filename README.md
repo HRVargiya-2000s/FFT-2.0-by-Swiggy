@@ -114,7 +114,7 @@ The CLI output contains every tool name and its input schema. Never paste a real
 
 ## Deploy frontend and backend together on Vercel
 
-This repository is configured for a Vercel project whose output directory is `public/`. Vite builds the app there; the post-build step adds `public/index.ts` as the Express entrypoint Vercel requires and embeds the frontend bundle in the `/` response. `/api/*` continues to reach the same Express app. This matches the output directory configured in your Vercel project. See [Vercel's Express deployment guide](https://vercel.com/docs/frameworks/backend/express).
+This repository uses Vercel's Express framework with the project root as the application root. The root `index.ts` exports the Express app; Vite builds normal static files into `public/`, and the build script creates the HTML module used by `/`. `/api/*` continues to reach the same Express app. In Vercel Project Settings, leave **Output Directory** at its default (unset); do not set it to `public`. Vercel's Express runtime serves files from the `public/` folder separately from the Express entrypoint. See [Vercel's Express deployment guide](https://vercel.com/docs/frameworks/backend/express).
 
 ### 1. Push the project to GitHub
 
@@ -135,7 +135,7 @@ If `origin` is already configured, keep it and verify it points to the URL above
 
 ### 2. Import the repository into Vercel
 
-In Vercel, choose **Add New → Project**, import `HRVargiya-2000s/FFT-2.0-by-Swiggy`, and deploy. The checked-in `vercel.json` sets the Express framework, `npm run build`, and `public` as the static output directory.
+In Vercel, choose **Add New → Project**, import `HRVargiya-2000s/FFT-2.0-by-Swiggy`, and deploy. The checked-in `vercel.json` selects Express and runs `npm run build`. In **Build & Output Settings**, keep the Root Directory at `./` and leave Output Directory unset/default.
 
 ### 3. Set environment variables in Vercel
 
@@ -182,7 +182,7 @@ server/index.ts   # Express API, OAuth, MCP client, and in-memory squad state
 src/main.tsx      # React screens and polling client
 src/style.css     # Mobile-first Swiggy-inspired UI and motion
 index.ts          # Root Vercel Express entrypoint
-scripts/prepare-vercel.mjs # Emits the output-directory Express handler and inline bundle
+scripts/prepare-vercel.mjs # Generates the app HTML module after the Vite build
 vercel.json       # One-project Vercel deployment settings
 ```
 
