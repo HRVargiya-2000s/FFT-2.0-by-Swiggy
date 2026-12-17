@@ -28,10 +28,12 @@ College friends usually know what they want individually, but ordering together 
 
 | Screen | What happens |
 | --- | --- |
-| **Squad** | Connect Swiggy, choose a delivery address, set a per-person budget, create a squad, and copy an invite link. |
+| **Squad** | Connect Swiggy, choose a saved address or use your current location, set a per-person budget, create a squad, and copy an invite link. |
 | **Shared cart** | Search restaurants, browse a menu, add personal picks, see live budget bars, and request an AI pick. |
 | **Split & pay** | Build the Swiggy cart, split shared fees among people who ordered, simulate each person's payment, and see the order gate. |
 | **MCP activity** | Inspect tool names, sanitized arguments, and responses in the demo UI. Tokens and authorization headers are removed. |
+
+**New to SwiggySquad?** [Read the user guide](docs/user-guide.md). The same guide is linked from **How to use** in the app header.
 
 ### Safety defaults
 
@@ -99,7 +101,7 @@ Swiggy's Food server uses Streamable HTTP and OAuth 2.1 with PKCE. The app keeps
 1. Set `MOCK_MODE=false` in `.env` and restart the app.
 2. Press **Connect Swiggy** and finish the Swiggy authorization flow.
 3. After authorization, the backend calls `tools/list`, prints every tool name and input schema to its console, and records the sanitized result in **Swiggy MCP activity**.
-4. Choose a saved address before restaurant search. The app uses tools discovered from the authenticated Food server and checks that each requested tool exists.
+4. Choose a saved address or use the current-location button. For a live account, Swiggy must be connected before saving a new location. The app uses tools discovered from the authenticated Food server and checks that each requested tool exists.
 
 The documented food journey is `get_addresses` → `search_restaurants` → `get_restaurant_menu` → `update_food_cart` → `get_food_cart` → `place_food_order` → `track_food_order`. With `DRY_RUN=true`, SwiggySquad stops before `place_food_order`.
 
@@ -176,7 +178,7 @@ Squads, activity logs, OAuth tokens, and pending OAuth state are currently held 
 ## Project layout
 
 ```text
-docs/             # Animated product-flow illustration
+docs/             # Animated product-flow illustration and user guide
 assets/brand/     # Challenge and Swiggy assets supplied for this project
 server/index.ts   # Express API, OAuth, MCP client, and in-memory squad state
 src/main.tsx      # React screens and polling client
