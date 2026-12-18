@@ -33,7 +33,16 @@ College friends usually know what they want individually, but ordering together 
 | **Split & pay** | Build the Swiggy cart, split shared fees among people who ordered, simulate each person's payment, and see the order gate. |
 | **MCP activity** | Inspect tool names, sanitized arguments, and responses in the demo UI. Tokens and authorization headers are removed. |
 
-**New to SwiggySquad?** [Read the user guide](docs/user-guide.md). The same guide is linked from **How to use** in the app header.
+**New to SwiggySquad?** Download the [illustrated user manual (PDF)](assets/SwiggySquad-User-Manual.pdf) or the [presentation quick guide (PPTX)](assets/SwiggySquad-Quick-Guide.pptx). The deployed portal’s **How to use** link opens the same PDF, and its footer offers both downloads. The editable [Markdown guide](docs/user-guide.md) is also available.
+
+<p align="center">
+  <img src="SS/01-start-a-squad.png" alt="SwiggySquad start screen preview" width="22%" />
+  <img src="SS/02-squad-and-invite.png" alt="SwiggySquad invite screen preview" width="22%" />
+  <img src="SS/03-shared-cart.png" alt="SwiggySquad shared cart screen preview" width="22%" />
+  <img src="SS/04-split-and-pay.png" alt="SwiggySquad split and pay screen preview" width="22%" />
+</p>
+
+The `SS/` folder contains the screen preview images used in both downloadable guides.
 
 ### Safety defaults
 
@@ -182,8 +191,11 @@ On Vercel, squads and their cart state are stored in Upstash Redis when the shar
 ## Project layout
 
 ```text
-docs/             # Animated product-flow illustration and user guide
+docs/             # Animated product-flow illustration and editable user guide
+SS/               # Screen previews used in the PDF and presentation
+assets/           # Downloadable PDF manual, PPTX guide, and brand assets
 assets/brand/     # Challenge and Swiggy assets supplied for this project
+scripts/generate-guides.py # Rebuild the PDF, PPTX, and SS previews
 server/index.ts   # Express API, OAuth, MCP client, and in-memory squad state
 src/main.tsx      # React screens and polling client
 src/style.css     # Mobile-first Swiggy-inspired UI and motion

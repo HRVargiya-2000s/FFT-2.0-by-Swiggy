@@ -7,3 +7,5 @@
 .location-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px}.location-grid label:first-child{grid-column:1/-1}.location-grid input{min-width:0}
 
 .menu-budget-note{font-size:11px;color:#706c75;margin:14px 2px 7px}.menu-budget-note b{color:#e94f16}.empty-menu{padding:18px;margin:10px 0;font-size:12px;line-height:1.5;color:#706c75}
+
+.guide-downloads{display:flex;justify-content:center;gap:14px;flex-wrap:wrap;margin-top:8px}.guide-downloads a{font-size:11px;font-weight:700;color:#e94f16;text-decoration:none}.guide-downloads a:hover{text-decoration:underline}

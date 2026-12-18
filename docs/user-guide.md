@@ -1,5 +1,11 @@
 # SwiggySquad user guide
 
+- [Download the illustrated user manual (PDF)](../assets/SwiggySquad-User-Manual.pdf)
+- [Download the presentation quick guide (PPTX)](../assets/SwiggySquad-Quick-Guide.pptx)
+- [Browse the screen previews](../SS/)
+
+SwiggySquad lets a group choose food together while each person tracks their own items and budget. Payment buttons in this prototype only simulate payment. Keep **Demo mode** on for demos; it prevents the app from placing an order.
+
 SwiggySquad lets a group choose food together while each person tracks their own items and budget. Payment buttons in this prototype only simulate payment. Keep **Demo mode** on for demos; it prevents the app from placing an order.
 
 ## 1. Start a squad
@@ -30,7 +36,7 @@ For a live Swiggy address, connect the Swiggy account first. Swiggy's `create_ad
 
 ## Connect Swiggy for live data
 
-Set `MOCK_MODE=false`, configure the OAuth callback as described in the main README, and press **Connect Swiggy**. Complete Swiggy authorization before creating a squad with a new current-location address. Use **Swiggy MCP activity** to inspect sanitized tool calls and responses.
+Set `MOCK_MODE=false`, configure the OAuth callback as described in the main README, and press **Connect Swiggy**. Complete Swiggy authorization before creating a squad with a new current-location address. If the Swiggy sign-in page says that the OAuth client is not whitelisted, request client access through Swiggy Builders Club; use mock mode for the walkthrough while access is pending. Use **Swiggy MCP activity** to inspect sanitized tool calls and responses.
 
 ## Location permission tips
 
