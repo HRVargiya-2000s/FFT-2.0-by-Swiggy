@@ -149,8 +149,8 @@ Add these in **Project → Settings → Environment Variables**, then redeploy:
 | `DRY_RUN` | `true` | Keep on for a safe demo. |
 | `APP_URL` | *(optional)* | Vercel invite links and OAuth callbacks use the incoming deployed HTTPS host automatically. Set this only for a non-Vercel local/custom setup. |
 | `OAUTH_REDIRECT_URI` | *(leave unset on Vercel)* | Production OAuth registers the current deployment host at `/api/auth/callback`. For local development it defaults to `http://localhost:3001/api/auth/callback`. Remove any Vercel value that points to `localhost`. |
-| `UPSTASH_REDIS_REST_URL` | Required for Vercel squads | Create/attach an Upstash Redis database and copy its REST URL. The app uses it to preserve squads across serverless requests and devices. |
-| `UPSTASH_REDIS_REST_TOKEN` | Required for Vercel squads | Copy the REST token from the same Upstash database. Keep it as a Vercel secret. The `KV_REST_API_URL` / `KV_REST_API_TOKEN` names are also supported. |
+| Upstash REST URL | Required for Vercel squads | The app accepts `STORAGE_KV_REST_API_URL`, `UPSTASH_REDIS_REST_URL`, or `KV_REST_API_URL`. |
+| Upstash write token | Required for Vercel squads | The app accepts `STORAGE_KV_REST_API_TOKEN`, `UPSTASH_REDIS_REST_TOKEN`, or `KV_REST_API_TOKEN`. Keep it as a Vercel secret; do not use the read-only token. |
 | `ANTHROPIC_API_KEY` | *(optional)* | Enables Claude menu suggestions. Leave unset to use the built-in budget-based fallback. |
 
 Keep secret values in Vercel's server environment settings. Do not prefix secrets with `VITE_`; Vite exposes `VITE_` variables to browser code.
